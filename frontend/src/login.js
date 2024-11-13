@@ -23,20 +23,24 @@ function Login() {
     if (errors.email === "" && errors.password === "") {
       axios
         .post("http://localhost:8081/login", values)
-        .then((res) => {
-          if (res.data === "Success") {
+        .then((res => {
+          if (res.data.Login) {
+            localStorage.setItem("token", res.data.token);
             navigate("/home");
           } else {
             alert("No record existed");
           }
-        })
+        }))
         .catch((err) => console.log(err));
     }
   };
 
   return (
-    <div className="d-flex justify-content-center align-items-center bg-primary vh-100 ">
-      <div className="bg-white p-3 rounded w-25">
+    <div className="d-flex justify-content-center align-items-center bg-dark vh-100 ">
+      <div className="bg-white p-3 rounded w-50 mx-auto" style={{ height: "400px",
+                                                                  maxWidth: "600px",
+                                                                  
+                                                                  }} >
         <h2>Sign-In</h2>
         <form action="" onSubmit={handleSubmit}>
           <div className="mb-3">

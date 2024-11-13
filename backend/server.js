@@ -1,6 +1,9 @@
+//import jwt from 'jsonwebtoken';
+
 const express = require("express");
 const mysql = require("mysql");
 const cors = require("cors");
+const jwt = require("jsonwebtoken");
 
 const app = express();
 app.use(cors());
@@ -24,6 +27,25 @@ app.post("/signup", (req, res) => {
   });
 });
 
+const verifyJWT = (req, res, next)=>{
+  const token = req.headers["access-token"];
+  if (!token){
+    return res.json("we need token please provode it for next time")
+  }else {
+    jwt.verify(token, 'jwtKey', (err, decode)=>{
+      if (err){
+        res.json("Not authenticated");
+      }else{
+        req.userId = decode.id
+        next();
+      }
+    })
+  }
+}
+app.get('/checkauth', verifyJWT,(req,res)=>{
+  return res.json("Authenticated");
+})
+
 app.post("/login", (req, res) => {
   const sql = "SELECT * FROM login WHERE `email` = ? AND `password` = ?";
   db.query(sql, [req.body.email, req.body.password], (err, data) => {
@@ -31,7 +53,9 @@ app.post("/login", (req, res) => {
       return res.json("Error");
     }
     if (data.length > 0) {
-      return res.json("Success");
+      const id = data[0].id;
+      const token = jwt.sign({id}, "jwtKey", {expiresIn: 300});
+      return res.json({Login: true, token, data});
     } else {
       return res.json("Failed");
     }

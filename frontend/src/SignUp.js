@@ -32,8 +32,8 @@ function SignUp() {
   };
 
   return (
-    <div className="d-flex justify-content-center align-items-center bg-primary vh-100">
-      <div className="bg-white p-3 rounded w-25">
+    <div className="d-flex justify-content-center align-items-center bg-dark vh-100">
+      <div className="bg-white p-3 rounded w-50" style={{maxWidth: "600px"}}>
         <h2>Sign-Up</h2>
         <form action="" onSubmit={handleSubmit}>
           <div className="mb-3">
