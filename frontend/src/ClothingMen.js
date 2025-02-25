@@ -1,45 +1,65 @@
-import axios from 'axios'
-import React from 'react'
-import { Link } from 'react-router-dom';
-import Container from 'react-bootstrap/Container';
-import Nav from 'react-bootstrap/Nav';
-import Navbar from 'react-bootstrap/Navbar';
-import NavDropdown from 'react-bootstrap/NavDropdown';
-import Button from 'react-bootstrap/Button';
-import OverlayTrigger from 'react-bootstrap/OverlayTrigger';
-import Tooltip from 'react-bootstrap/Tooltip';
-import Form from 'react-bootstrap/Form';
-import Carousel from 'react-bootstrap/Carousel';
-import ExampleCarouselImage1 from  'C:/Users/User/OneDrive/Υπολογιστής/Subjects/7o ΕΞΑΜΗΝΟ/Ειδικά Θέματα Τεχνολογίας Λογισμικού/AthleticShop-1/frontend/src/pics/andriko_fouter_2.png';
-import ExampleCarouselImage2 from  'C:/Users/User/OneDrive/Υπολογιστής/Subjects/7o ΕΞΑΜΗΝΟ/Ειδικά Θέματα Τεχνολογίας Λογισμικού/AthleticShop-1/frontend/src/pics/ginekeia_papoutsia_1.png';
-import ExampleCarouselImage3 from  'C:/Users/User/OneDrive/Υπολογιστής/Subjects/7o ΕΞΑΜΗΝΟ/Ειδικά Θέματα Τεχνολογίας Λογισμικού/AthleticShop-1/frontend/src/pics/Screenshot_2025-02-24_194709.jpg';
-import backgroundImage from 'C:/Users/User/OneDrive/Υπολογιστής/Subjects/7o ΕΞΑΜΗΝΟ/Ειδικά Θέματα Τεχνολογίας Λογισμικού/AthleticShop-1/frontend/src/pics/minimalist-gray-f8tfvmsugbfylndq.jpg';
+import React, { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import axios from "axios";
+import {
+  Container,
+  Nav,
+  Navbar,
+  NavDropdown,
+  Button,
+  OverlayTrigger,
+  Tooltip,
+  Form,
+  Row,
+  Col,
+} from "react-bootstrap";
 import { FaFacebook, FaInstagram, FaTwitter, FaTiktok } from "react-icons/fa";
-import Card from 'react-bootstrap/Card';
-import Row from 'react-bootstrap/Row';
-import Col from 'react-bootstrap/Col';
-import ListGroup from 'react-bootstrap/ListGroup';
-
-
-
+import ProductCard from "./ProductCard"; // Εισαγωγή του νέου component
+import backgroundImage from "C:/Users/User/OneDrive/Υπολογιστής/Subjects/7o ΕΞΑΜΗΝΟ/Ειδικά Θέματα Τεχνολογίας Λογισμικού/AthleticShop-1/frontend/src/pics/minimalist-gray-f8tfvmsugbfylndq.jpg";
 
 function ClothingMen() {
+  const navigate = useNavigate();
+  const [products, setProducts] = useState([]);
+
+  // Έλεγχος αυθεντικοποίησης
   const handleAuth = () => {
+    const token = localStorage.getItem("token");
+    if (!token) {
+      navigate("/login");
+      return;
+    }
+
     axios
-      .get("http://localhost:3000/Home", {
-        headers: {
-          "access-token": localStorage.getItem("token"),
-        },
+      .get("http://localhost:8081/checkauth", {
+        headers: { "access-token": token },
       })
-      .then((res) => console.log(res))
-      .catch((err) => console.log(err));
+      .then((res) => {
+        if (!res.data.auth) {
+          localStorage.removeItem("token");
+          navigate("/login");
+        }
+      })
+      .catch((err) => {
+        localStorage.removeItem("token");
+        navigate("/login");
+      });
   };
 
+  // Ανάκτηση προϊόντων
+  useEffect(() => {
+    axios
+      .get("http://localhost:8081/api/products?category=men_clothing")
+      .then((res) => setProducts(res.data))
+      .catch((err) => console.error(err));
+  }, []);
+
+  // Tooltips
   const renderTooltip = (props) => (
     <Tooltip id="button-tooltip" {...props}>
-      Sign In / Sign Up
+      <Link to="/login">Sign In / Sign Up</Link>
     </Tooltip>
   );
+
   const renderTooltip2 = (props) => (
     <Tooltip id="button-tooltip" {...props}>
       Shopping Cart
@@ -53,12 +73,12 @@ function ClothingMen() {
         backgroundSize: "cover",
         backgroundPosition: "center",
         minHeight: "100vh",
-        color: "white", // Για καλύτερη ορατότητα του κειμένου
+        color: "white",
       }}
     >
+      {/* Navbar */}
       <Navbar variant="dark" bg="dark" expand="lg">
         <Container fluid>
-          
           <Nav className="me-auto">
             <NavDropdown
               id="nav-dropdown-dark-example"
@@ -107,7 +127,6 @@ function ClothingMen() {
             </NavDropdown>
           </Nav>
 
-          {/* Όνομα του site στο κέντρο */}
           <Navbar.Brand
             as={Link}
             to="/"
@@ -146,7 +165,7 @@ function ClothingMen() {
               <Button
                 variant="success"
                 style={{ marginRight: "10px", backgroundColor: "#2F4F4F" }}
-                href="/"
+                href="/cart"
               >
                 🛒
               </Button>
@@ -165,87 +184,29 @@ function ClothingMen() {
         </Container>
       </Navbar>
 
+      {/* Προϊόντα */}
       <Container className="mt-4">
         <Row className="justify-content-center g-4">
-          <Col md={4}>
-            <Card style={{ width: "100%", height: "40rem" }}>
-              <Card.Img variant="top" src={ExampleCarouselImage1} />
-              <Card.Body>
-                <Card.Title>Card Title</Card.Title>
-                <Card.Text>
-                  Some quick example text to build on the card title and make up
-                  the bulk of the card's content.
-                </Card.Text>
-              </Card.Body>
-              <ListGroup className="list-group-flush">
-                <ListGroup.Item>Cras justo odio</ListGroup.Item>
-                <ListGroup.Item>Dapibus ac facilisis in</ListGroup.Item>
-                <ListGroup.Item>Vestibulum at eros</ListGroup.Item>
-              </ListGroup>
-              <Card.Body>
-                <Card.Link href="#">Card Link</Card.Link>
-                <Card.Link href="#">Another Link</Card.Link>
-              </Card.Body>
-            </Card>
-          </Col>
-
-          <Col md={4}>
-            <Card style={{ width: "100%", height: "40rem" }}>
-              <Card.Img variant="top" src={ExampleCarouselImage2} />
-              <Card.Body>
-                <Card.Title>Card Title</Card.Title>
-                <Card.Text>
-                  Some quick example text to build on the card title and make up
-                  the bulk of the card's content.
-                </Card.Text>
-              </Card.Body>
-              <ListGroup className="list-group-flush">
-                <ListGroup.Item>Cras justo odio</ListGroup.Item>
-                <ListGroup.Item>Dapibus ac facilisis in</ListGroup.Item>
-                <ListGroup.Item>Vestibulum at eros</ListGroup.Item>
-              </ListGroup>
-              <Card.Body>
-                <Card.Link href="#">Card Link</Card.Link>
-                <Card.Link href="#">Another Link</Card.Link>
-              </Card.Body>
-            </Card>
-          </Col>
-
-          <Col md={4}>
-            <Card style={{ width: "100%", height: "40rem" }}>
-              <Card.Img variant="top" src={ExampleCarouselImage3} />
-              <Card.Body>
-                <Card.Title>Card Title</Card.Title>
-                <Card.Text>
-                  Some quick example text to build on the card title and make up
-                  the bulk of the card's content.
-                </Card.Text>
-              </Card.Body>
-              <ListGroup className="list-group-flush">
-                <ListGroup.Item>Cras justo odio</ListGroup.Item>
-                <ListGroup.Item>Dapibus ac facilisis in</ListGroup.Item>
-                <ListGroup.Item>Vestibulum at eros</ListGroup.Item>
-              </ListGroup>
-              <Card.Body>
-                <Card.Link href="#">Card Link</Card.Link>
-                <Card.Link href="#">Another Link</Card.Link>
-              </Card.Body>
-            </Card>
-          </Col>
+          {products.map((product) => (
+            <Col md={4} key={product.id}>
+              <ProductCard product={product} />
+            </Col>
+          ))}
         </Row>
       </Container>
 
+      {/* Social Media Icons */}
       <div
         style={{
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
           marginTop: "20px",
-          gap: "15px", // Απόσταση μεταξύ των εικονιδίων
+          gap: "15px",
         }}
       >
         <a
-          href="https://www.youtube.com/watch?v=LvvL0sXYiBk&pp=ygUlzrLOsc-CIM6yzrHPgiDOvyDPgM6xz4HOsc-DzrrOtc-FzrHPgg%3D%3D"
+          href="https://www.facebook.com"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -276,4 +237,5 @@ function ClothingMen() {
     </div>
   );
 }
+
 export default ClothingMen;

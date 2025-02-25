@@ -1,6 +1,6 @@
-import { Link } from 'react-router-dom';
-import axios from 'axios'
-import React from 'react'
+import { Link, useNavigate } from 'react-router-dom';
+import axios from 'axios';
+import React, { useEffect, useCallback } from 'react';
 import Container from 'react-bootstrap/Container';
 import Nav from 'react-bootstrap/Nav';
 import Navbar from 'react-bootstrap/Navbar';
@@ -19,25 +19,46 @@ import { FaFacebook, FaInstagram, FaTwitter, FaTiktok } from "react-icons/fa";
 
 
 function Home() {
-  const handleAuth = () => {
-    axios
-      .get("http://localhost:8081/Home", {
-        headers: {
-          "access-token": localStorage.getItem("token"),
-        },
-      })
-      .then((res) => console.log(res))
-      .catch((err) => console.log(err));
-  };
+  const navigate = useNavigate();
+
+  // Memoize handleAuth using useCallback
+  const handleAuth = useCallback(() => {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      navigate("/");
+      return;
+    }
+
+    axios.get("http://localhost:8081/checkauth", {
+      headers: { "access-token": token }
+    })
+    .then(res => {
+      if (!res.data.auth) {
+        localStorage.removeItem("token");
+        navigate("/Login");
+      }
+    })
+    .catch(err => {
+      localStorage.removeItem("token");
+      navigate("/Login");
+    });
+  }, [navigate]); // Add navigate as a dependency
+
+  // Use useEffect with handleAuth in the dependency array
+  useEffect(() => {
+    handleAuth();
+  }, [handleAuth]); // Add handleAuth to the dependency array
 
   const renderTooltip = (props) => (
-    <Tooltip id="button-tooltip" {...props}>
+    <Tooltip {...props}>
       <Link to="/Login">Sign In / Sign Up</Link>
     </Tooltip>
   );
+
   const renderTooltip2 = (props) => (
-    <Tooltip id="button-tooltip" {...props}>
-      Shopping Cart
+    <Tooltip {...props}>
+      {/* Tooltip content */}
     </Tooltip>
   );
 

@@ -11,6 +11,7 @@ import AccessoriesWomen from "./AccessoriesWomen";
 import ClothingKids from "./ClothingKids";
 import ShoesKids from "./ShoesKids";
 import AccessoriesKids from "./AccessoriesKids";
+import CartPage from "./CartPage";
 
 
 
@@ -30,6 +31,7 @@ function App() {
         <Route path="/ClothingKids" element={<ClothingKids />}></Route>
         <Route path="/ShoesKids" element={<ShoesKids />}></Route>
         <Route path="/AccessoriesKids" element={<AccessoriesKids />}></Route>
+        <Route path="/cart" element={<CartPage />} />
       </Routes>
     </Router>
   );
