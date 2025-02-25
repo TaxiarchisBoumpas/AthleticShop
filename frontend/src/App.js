@@ -1,36 +1,37 @@
 import Login from "./login";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import SignUp from "./SignUp";
 import Home from "./Home";
-import Clothing_men from "./Clothing_men";
-import Shoes_men from "./Shoes_men";
-import Accessories_men from "./Accessories_men";
-import Clothing_women from "./Clothing_women";
-import Shoes_women from "./Shoes_women";
-import Accessories_women from "./Accessories_men";
-import Clothing_kids from "./Clothing_kids";
-import Shoes_kids from "./Shoes_kids";
-import Accessories_kids from "./Accessories_kids";
+import ClothingMen from "./ClothingMen";
+import ShoesMen from "./ShoesMen";
+import AccessoriesMen from "./AccessoriesMen";
+import ClothingWomen from "./ClothingWomen";
+import ShoesWomen from "./ShoesWomen";
+import AccessoriesWomen from "./AccessoriesWomen";
+import ClothingKids from "./ClothingKids";
+import ShoesKids from "./ShoesKids";
+import AccessoriesKids from "./AccessoriesKids";
+
 
 
 function App() {
   return (
-    <BrowserRouter>
+    <Router>
       <Routes>
-        <Route path="/" element={<Login />}></Route>
+        <Route path="/" element={<Home />}></Route>
         <Route path="/SignUp" element={<SignUp />}></Route>
-        <Route path="/Home" element={<Home />}></Route>
-        <Route path="/Clothing_men" element={<Clothing_men />}></Route>
-        <Route path="/Shoes_men" element={<Shoes_men />}></Route>
-        <Route path="/Accessories_men" element={<Accessories_men />}></Route>
-        <Route path="/Shoes_women" element={<Shoes_women />}></Route>
-        <Route path="/Clothing_women" element={<Clothing_women />}></Route>
-        <Route path="/Accessories_women" element={<Accessories_women />}></Route>
-        <Route path="/Clothing_kids" element={<Clothing_kids />}></Route>
-        <Route path="/Shoes_kids" element={<Shoes_kids />}></Route>
-        <Route path="/Accessories_kids" element={<Accessories_kids />}></Route>
+        <Route path="/Login" element={<Login />}></Route>
+        <Route path="/ClothingMen" element={<ClothingMen />}></Route>
+        <Route path="/ShoesMen" element={<ShoesMen />}></Route>
+        <Route path="/AccessoriesMen" element={<AccessoriesMen />}></Route>
+        <Route path="/ShoesWomen" element={<ShoesWomen />}></Route>
+        <Route path="/ClothingWomen" element={<ClothingWomen />}></Route>
+        <Route path="/AccessoriesWomen" element={<AccessoriesWomen />}></Route>
+        <Route path="/ClothingKids" element={<ClothingKids />}></Route>
+        <Route path="/ShoesKids" element={<ShoesKids />}></Route>
+        <Route path="/AccessoriesKids" element={<AccessoriesKids />}></Route>
       </Routes>
-    </BrowserRouter>
+    </Router>
   );
 }
 
