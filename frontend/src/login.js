@@ -37,8 +37,14 @@ function Login() {
   
         if (res.data.auth) {
           localStorage.setItem("token", res.data.token);
+          console.log("🟢 Token received:", res.data.token);
+
           console.log("🟢 Token saved:", res.data.token);
-          navigate("/ClothingMen");
+          window.location.reload();
+          console.log("🔄 Redirecting to Home...");
+          navigate("/Home");
+          console.log("✅ Redirected!");
+
         } else {
           setServerError("❌ Invalid email or password");
         }

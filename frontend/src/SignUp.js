@@ -15,9 +15,10 @@ function SignUp() {
   const handleInput = (event) => {
     setValues((prev) => ({
       ...prev,
-      [event.target.name]: [event.target.value],
+      [event.target.name]: event.target.value,  // ✔️ Σωστό
     }));
   };
+  
   const handleSubmit = (event) => {
     event.preventDefault();
     setErrors(validation(values));

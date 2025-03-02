@@ -19,6 +19,14 @@ import { FaFacebook, FaInstagram, FaTwitter, FaTiktok } from "react-icons/fa";
 
 
 function Home() {
+  useEffect(() => {
+    console.log("🌍 Current URL:", window.location.href);
+  }, []);
+  
+
+  useEffect(() => {
+    console.log("🟢 Home component mounted!");
+  }, []);
   const navigate = useNavigate();
 
   // Memoize handleAuth using useCallback
@@ -26,7 +34,7 @@ function Home() {
     const token = localStorage.getItem("token");
 
     if (!token) {
-      navigate("/");
+      navigate("/Login");
       return;
     }
 
