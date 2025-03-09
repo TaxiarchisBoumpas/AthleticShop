@@ -86,13 +86,24 @@ app.post("/products", (req, res) => {
 });
 
 // Ανάκτηση προϊόντων
+// Ανάκτηση προϊόντων με φίλτρο κατηγορίας
 app.get("/products", (req, res) => {
-  const sql = "SELECT * FROM products";
-  db.query(sql, (err, results) => {
+  const { category } = req.query; // Λαμβάνουμε την κατηγορία από τα query params
+
+  let sql = "SELECT * FROM products";
+  const params = [];
+
+  if (category) {
+    sql += " WHERE category = ?";
+    params.push(category);
+  }
+
+  db.query(sql, params, (err, results) => {
     if (err) return res.status(500).json({ error: "Database error" });
     res.json(results);
   });
 });
+
 
 // Ανάκτηση προϊόντων στο καλάθι
 app.get("/cart", verifyJWT, (req, res) => {

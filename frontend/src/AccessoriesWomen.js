@@ -23,7 +23,9 @@ function AccessoriesWomen() {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const response = await axios.get("http://localhost:8081/products");
+        const response = await axios.get("http://localhost:8081/products", {
+          params: { category: "AccessoriesWomen" },  // Περνάμε την κατηγορία στην αίτηση
+        });
         setProducts(response.data);
         console.log("📦 Προϊόντα:", response.data);
       } catch (error) {
@@ -32,6 +34,7 @@ function AccessoriesWomen() {
     };
     fetchProducts();
   }, []);
+  
 
   // Handle authentication status
   const handleAuth = () => {
