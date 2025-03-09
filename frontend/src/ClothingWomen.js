@@ -1,50 +1,79 @@
-import axios from 'axios'
-import React from 'react'
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import axios from 'axios';
+import React, { useEffect, useState } from 'react';
 import Container from 'react-bootstrap/Container';
 import Nav from 'react-bootstrap/Nav';
 import Navbar from 'react-bootstrap/Navbar';
 import NavDropdown from 'react-bootstrap/NavDropdown';
 import Button from 'react-bootstrap/Button';
-import OverlayTrigger from 'react-bootstrap/OverlayTrigger';
-import Tooltip from 'react-bootstrap/Tooltip';
 import Form from 'react-bootstrap/Form';
-import Carousel from 'react-bootstrap/Carousel';
-import ExampleCarouselImage1 from  'C:/Users/User/OneDrive/Υπολογιστής/Subjects/7o ΕΞΑΜΗΝΟ/Ειδικά Θέματα Τεχνολογίας Λογισμικού/AthleticShop-1/frontend/src/pics/andriko_fouter_2.png';
-import ExampleCarouselImage2 from  'C:/Users/User/OneDrive/Υπολογιστής/Subjects/7o ΕΞΑΜΗΝΟ/Ειδικά Θέματα Τεχνολογίας Λογισμικού/AthleticShop-1/frontend/src/pics/ginekeia_papoutsia_1.png';
-import ExampleCarouselImage3 from  'C:/Users/User/OneDrive/Υπολογιστής/Subjects/7o ΕΞΑΜΗΝΟ/Ειδικά Θέματα Τεχνολογίας Λογισμικού/AthleticShop-1/frontend/src/pics/Screenshot_2025-02-24_194709.jpg';
-import backgroundImage from 'C:/Users/User/OneDrive/Υπολογιστής/Subjects/7o ΕΞΑΜΗΝΟ/Ειδικά Θέματα Τεχνολογίας Λογισμικού/AthleticShop-1/frontend/src/pics/minimalist-gray-f8tfvmsugbfylndq.jpg';
 import { FaFacebook, FaInstagram, FaTwitter, FaTiktok } from "react-icons/fa";
-import Card from 'react-bootstrap/Card';
-import Row from 'react-bootstrap/Row';
-import Col from 'react-bootstrap/Col';
-import ListGroup from 'react-bootstrap/ListGroup';
+import { useCart } from './CartContext';
+import backgroundImage from 'C:/Users/User/OneDrive/Υπολογιστής/Subjects/7o ΕΞΑΜΗΝΟ/Ειδικά Θέματα Τεχνολογίας Λογισμικού/AthleticShop-1/frontend/src/pics/minimalist-gray-f8tfvmsugbfylndq.jpg';
 
-
-
+// Εισαγωγή για Row, Col, Card από το react-bootstrap
+import { Row, Col, Card } from 'react-bootstrap';
 
 function ClothingWomen() {
+  const navigate = useNavigate();
+  const [products, setProducts] = useState([]);
+  const { addToCart, cart } = useCart();
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+  useEffect(() => {
+    const fetchProducts = async () => {
+      try {
+        const response = await axios.get("http://localhost:8081/products");
+        setProducts(response.data);
+        console.log("📦 Προϊόντα:", response.data);
+      } catch (error) {
+        console.error("❌ Σφάλμα κατά τη φόρτωση των προϊόντων:", error);
+      }
+    };
+    fetchProducts();
+  }, []);
+
+  // Handle authentication status
   const handleAuth = () => {
-    axios
-      .get("http://localhost:3000/Home", {
-        headers: {
-          "access-token": localStorage.getItem("token"),
-        },
-      })
-      .then((res) => console.log(res))
-      .catch((err) => console.log(err));
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      setIsAuthenticated(false);
+      return;
+    }
+
+    axios.get("http://localhost:8081/checkauth", {
+      headers: { "access-token": token }
+    })
+    .then(res => {
+      if (!res.data.auth) {
+        localStorage.removeItem("token");
+        setIsAuthenticated(false);
+      } else {
+        setIsAuthenticated(true);
+      }
+    })
+    .catch(err => {
+      console.error("Authentication error:", err);
+      localStorage.removeItem("token");
+      setIsAuthenticated(false);
+    });
   };
 
-  const renderTooltip = (props) => (
-    <Tooltip id="button-tooltip" {...props}>
-      Sign In / Sign Up
-    </Tooltip>
-  );
-  const renderTooltip2 = (props) => (
-    <Tooltip id="button-tooltip" {...props}>
-      Shopping Cart
-    </Tooltip>
-  );
+  useEffect(() => {
+    handleAuth();
+  }, []);
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    setIsAuthenticated(false);
+    navigate("/"); // Ανακατεύθυνση στο Home ή Login
+  };
+
+  const handleAddToCart = (product) => {
+    console.log("🟢 Προσθήκη στο καλάθι:", product);
+    addToCart(product);
+  };
 
   return (
     <div
@@ -53,12 +82,12 @@ function ClothingWomen() {
         backgroundSize: "cover",
         backgroundPosition: "center",
         minHeight: "100vh",
-        color: "white", // Για καλύτερη ορατότητα του κειμένου
+        color: "white",
       }}
     >
+      {/* Navbar */}
       <Navbar variant="dark" bg="dark" expand="lg">
         <Container fluid>
-          
           <Nav className="me-auto">
             <NavDropdown
               id="nav-dropdown-dark-example"
@@ -110,7 +139,7 @@ function ClothingWomen() {
           {/* Όνομα του site στο κέντρο */}
           <Navbar.Brand
             as={Link}
-            to="/"
+            to="/Home"
             className="mx-auto"
             style={{
               fontSize: "1.5rem",
@@ -123,34 +152,39 @@ function ClothingWomen() {
             ATHLETIC SHOP
           </Navbar.Brand>
 
+          {/* Δεξιά κουμπιά */}
           <div className="d-flex">
-            <OverlayTrigger
-              placement="bottom"
-              delay={{ show: 250, hide: 400 }}
-              overlay={renderTooltip}
-            >
+            {/* Αν ο χρήστης δεν είναι συνδεδεμένος, εμφανίζεται το κουμπί Login / Sign Up */}
+            {!isAuthenticated ? (
+              <Link to="/Login">
+                <Button
+                  variant="success"
+                  style={{ marginRight: "10px", backgroundColor: "#2F4F4F" }}
+                >
+                  Login / Sign Up
+                </Button>
+              </Link>
+            ) : (
+              // Αν ο χρήστης είναι συνδεδεμένος, εμφανίζεται το κουμπί Logout
               <Button
-                variant="success"
+                variant="danger"
                 style={{ marginRight: "10px", backgroundColor: "#2F4F4F" }}
-                href="/"
+                onClick={handleLogout}
               >
-                🗝️
+                Logout
               </Button>
-            </OverlayTrigger>
+            )}
 
-            <OverlayTrigger
-              placement="bottom"
-              delay={{ show: 250, hide: 400 }}
-              overlay={renderTooltip2}
-            >
+            {/* Αν ο χρήστης είναι συνδεδεμένος, εμφανίζεται το κουμπί καλαθιού */}
+            {isAuthenticated && (
               <Button
                 variant="success"
                 style={{ marginRight: "10px", backgroundColor: "#2F4F4F" }}
-                href="/"
+                onClick={() => navigate("/cart")} // Ανακατεύθυνση στο καλάθι
               >
                 🛒
               </Button>
-            </OverlayTrigger>
+            )}
 
             <Form className="d-flex">
               <Form.Control
@@ -165,115 +199,58 @@ function ClothingWomen() {
         </Container>
       </Navbar>
 
+      {/* Προϊόντα */}
       <Container className="mt-4">
+        <h2 className="text-center mb-4">Ανδρικά Αξεσουάρ</h2>
         <Row className="justify-content-center g-4">
-          <Col md={4}>
-            <Card style={{ width: "100%", height: "40rem" }}>
-              <Card.Img variant="top" src={ExampleCarouselImage1} />
-              <Card.Body>
-                <Card.Title>Card Title</Card.Title>
-                <Card.Text>
-                  Some quick example text to build on the card title and make up
-                  the bulk of the card's content.
-                </Card.Text>
-              </Card.Body>
-              <ListGroup className="list-group-flush">
-                <ListGroup.Item>Cras justo odio</ListGroup.Item>
-                <ListGroup.Item>Dapibus ac facilisis in</ListGroup.Item>
-                <ListGroup.Item>Vestibulum at eros</ListGroup.Item>
-              </ListGroup>
-              <Card.Body>
-                <Card.Link href="#">Card Link</Card.Link>
-                <Card.Link href="#">Another Link</Card.Link>
-              </Card.Body>
-            </Card>
-          </Col>
-
-          <Col md={4}>
-            <Card style={{ width: "100%", height: "40rem" }}>
-              <Card.Img variant="top" src={ExampleCarouselImage2} />
-              <Card.Body>
-                <Card.Title>Card Title</Card.Title>
-                <Card.Text>
-                  Some quick example text to build on the card title and make up
-                  the bulk of the card's content.
-                </Card.Text>
-              </Card.Body>
-              <ListGroup className="list-group-flush">
-                <ListGroup.Item>Cras justo odio</ListGroup.Item>
-                <ListGroup.Item>Dapibus ac facilisis in</ListGroup.Item>
-                <ListGroup.Item>Vestibulum at eros</ListGroup.Item>
-              </ListGroup>
-              <Card.Body>
-                <Card.Link href="#">Card Link</Card.Link>
-                <Card.Link href="#">Another Link</Card.Link>
-              </Card.Body>
-            </Card>
-          </Col>
-
-          <Col md={4}>
-            <Card style={{ width: "100%", height: "40rem" }}>
-              <Card.Img variant="top" src={ExampleCarouselImage3} />
-              <Card.Body>
-                <Card.Title>Card Title</Card.Title>
-                <Card.Text>
-                  Some quick example text to build on the card title and make up
-                  the bulk of the card's content.
-                </Card.Text>
-              </Card.Body>
-              <ListGroup className="list-group-flush">
-                <ListGroup.Item>Cras justo odio</ListGroup.Item>
-                <ListGroup.Item>Dapibus ac facilisis in</ListGroup.Item>
-                <ListGroup.Item>Vestibulum at eros</ListGroup.Item>
-              </ListGroup>
-              <Card.Body>
-                <Card.Link href="#">Card Link</Card.Link>
-                <Card.Link href="#">Another Link</Card.Link>
-              </Card.Body>
-            </Card>
-          </Col>
+          {products.map((product) => (
+            <Col md={4} key={product.id}>
+              <Card style={{ width: "100%", height: "auto" }} className="shadow">
+                <Card.Img
+                  variant="top"
+                  src={`/images/${product.image}`}
+                  alt={product.name}
+                  style={{ maxHeight: "300px", objectFit: "cover" }}
+                />
+                <Card.Body>
+                  <Card.Title>{product.name}</Card.Title>
+                  <Card.Text>{product.description}</Card.Text>
+                  <Card.Text className="text-success font-weight-bold">{product.price}€</Card.Text>
+                  <Button variant="primary" onClick={() => handleAddToCart(product)}>
+                    Προσθήκη στο Καλάθι
+                  </Button>
+                </Card.Body>
+              </Card>
+            </Col>
+          ))}
         </Row>
       </Container>
 
+      {/* Social Media Icons */}
       <div
         style={{
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
           marginTop: "20px",
-          gap: "15px", // Απόσταση μεταξύ των εικονιδίων
+          gap: "15px",
         }}
       >
-        <a
-          href="https://www.youtube.com/watch?v=LvvL0sXYiBk&pp=ygUlzrLOsc-CIM6yzrHPgiDOvyDPgM6xz4HOsc-DzrrOtc-FzrHPgg%3D%3D"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">
           <FaFacebook size={30} color="#4267B2" />
         </a>
-        <a
-          href="https://www.instagram.com"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">
           <FaInstagram size={30} color="#C13584" />
         </a>
-        <a
-          href="https://www.twitter.com"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <a href="https://www.twitter.com" target="_blank" rel="noopener noreferrer">
           <FaTwitter size={30} color="#1DA1F2" />
         </a>
-        <a
-          href="https://www.tiktok.com"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer">
           <FaTiktok size={30} color="black" />
         </a>
       </div>
     </div>
   );
 }
+
 export default ClothingWomen;

@@ -1,40 +1,29 @@
 import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
-import React, { useEffect, useCallback } from 'react';
+import React, { useEffect, useCallback, useState } from 'react';
 import Container from 'react-bootstrap/Container';
 import Nav from 'react-bootstrap/Nav';
 import Navbar from 'react-bootstrap/Navbar';
 import NavDropdown from 'react-bootstrap/NavDropdown';
 import Button from 'react-bootstrap/Button';
-import OverlayTrigger from 'react-bootstrap/OverlayTrigger';
-import { Tooltip } from "react-bootstrap";
 import Form from 'react-bootstrap/Form';
 import Carousel from 'react-bootstrap/Carousel';
-import ExampleCarouselImage1 from  'C:/Users/User/OneDrive/Υπολογιστής/Subjects/7o ΕΞΑΜΗΝΟ/Ειδικά Θέματα Τεχνολογίας Λογισμικού/AthleticShop-1/frontend/src/pics/andriko_fouter_2.png';
-import ExampleCarouselImage2 from  'C:/Users/User/OneDrive/Υπολογιστής/Subjects/7o ΕΞΑΜΗΝΟ/Ειδικά Θέματα Τεχνολογίας Λογισμικού/AthleticShop-1/frontend/src/pics/ginekeia_papoutsia_1.png';
-import ExampleCarouselImage3 from  'C:/Users/User/OneDrive/Υπολογιστής/Subjects/7o ΕΞΑΜΗΝΟ/Ειδικά Θέματα Τεχνολογίας Λογισμικού/AthleticShop-1/frontend/src/pics/Screenshot_2025-02-24_194709.jpg';
-import backgroundImage from 'C:/Users/User/OneDrive/Υπολογιστής/Subjects/7o ΕΞΑΜΗΝΟ/Ειδικά Θέματα Τεχνολογίας Λογισμικού/AthleticShop-1/frontend/src/pics/minimalist-gray-f8tfvmsugbfylndq.jpg';
+import ExampleCarouselImage1 from './pics/andriko_fouter_2.png';
+import ExampleCarouselImage2 from './pics/ginekeia_papoutsia_1.png';
+import ExampleCarouselImage3 from './pics/Screenshot_2025-02-24_194709.jpg';
+import backgroundImage from './pics/minimalist-gray-f8tfvmsugbfylndq.jpg';
 import { FaFacebook, FaInstagram, FaTwitter, FaTiktok } from "react-icons/fa";
 
-
-
 function Home() {
-  useEffect(() => {
-    console.log("🌍 Current URL:", window.location.href);
-  }, []);
-  
-
-  useEffect(() => {
-    console.log("🟢 Home component mounted!");
-  }, []);
   const navigate = useNavigate();
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   // Memoize handleAuth using useCallback
   const handleAuth = useCallback(() => {
     const token = localStorage.getItem("token");
 
     if (!token) {
-      navigate("/Login");
+      setIsAuthenticated(false);
       return;
     }
 
@@ -44,31 +33,29 @@ function Home() {
     .then(res => {
       if (!res.data.auth) {
         localStorage.removeItem("token");
-        navigate("/Login");
+        setIsAuthenticated(false);
+      } else {
+        setIsAuthenticated(true);
       }
     })
     .catch(err => {
+      console.error("Authentication error:", err);
       localStorage.removeItem("token");
-      navigate("/Login");
+      setIsAuthenticated(false);
     });
-  }, [navigate]); // Add navigate as a dependency
+  }, []);
 
   // Use useEffect with handleAuth in the dependency array
   useEffect(() => {
     handleAuth();
-  }, [handleAuth]); // Add handleAuth to the dependency array
+  }, [handleAuth]);
 
-  const renderTooltip = (props) => (
-    <Tooltip {...props}>
-      <Link to="/Login">Sign In / Sign Up</Link>
-    </Tooltip>
-  );
-
-  const renderTooltip2 = (props) => (
-    <Tooltip {...props}>
-      {/* Tooltip content */}
-    </Tooltip>
-  );
+  // Handle logout
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    setIsAuthenticated(false);
+    navigate("/"); // Redirect to Home or Login
+  };
 
   return (
     <div
@@ -82,7 +69,6 @@ function Home() {
     >
       <Navbar variant="dark" bg="dark" expand="lg">
         <Container fluid>
-          
           <Nav className="me-auto">
             <NavDropdown
               id="nav-dropdown-dark-example"
@@ -149,33 +135,37 @@ function Home() {
 
           {/* Δεξιά κουμπιά */}
           <div className="d-flex">
-            <OverlayTrigger
-              placement="bottom"
-              delay={{ show: 250, hide: 400 }}
-              overlay={renderTooltip}
-            >
+            {/* Αν ο χρήστης δεν είναι συνδεδεμένος, εμφανίζεται το κουμπί Login / Sign Up */}
+            {!isAuthenticated ? (
+              <Link to="/Login">
+                <Button
+                  variant="success"
+                  style={{ marginRight: "10px", backgroundColor: "#2F4F4F" }}
+                >
+                  Login / Sign Up
+                </Button>
+              </Link>
+            ) : (
+              // Αν ο χρήστης είναι συνδεδεμένος, εμφανίζεται το κουμπί Logout
               <Button
-                variant="success"
+                variant="danger"
                 style={{ marginRight: "10px", backgroundColor: "#2F4F4F" }}
-                href="/"
+                onClick={handleLogout}
               >
-                🗝️
+                Logout
               </Button>
-            </OverlayTrigger>
+            )}
 
-            <OverlayTrigger
-              placement="bottom"
-              delay={{ show: 250, hide: 400 }}
-              overlay={renderTooltip2}
-            >
+            {/* Αν ο χρήστης είναι συνδεδεμένος, εμφανίζεται το κουμπί καλαθιού */}
+            {isAuthenticated && (
               <Button
                 variant="success"
                 style={{ marginRight: "10px", backgroundColor: "#2F4F4F" }}
-                href="/"
+                onClick={() => navigate("/cart")} // Ανακατεύθυνση στο καλάθι
               >
                 🛒
               </Button>
-            </OverlayTrigger>
+            )}
 
             <Form className="d-flex">
               <Form.Control

@@ -1,70 +1,79 @@
-import React, { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import axios from "axios";
-import {
-  Container,
-  Nav,
-  Navbar,
-  NavDropdown,
-  Button,
-  OverlayTrigger,
-  Tooltip,
-  Form,
-  Row,
-  Col,
-} from "react-bootstrap";
+import { Link, useNavigate } from 'react-router-dom';
+import axios from 'axios';
+import React, { useEffect, useState } from 'react';
+import Container from 'react-bootstrap/Container';
+import Nav from 'react-bootstrap/Nav';
+import Navbar from 'react-bootstrap/Navbar';
+import NavDropdown from 'react-bootstrap/NavDropdown';
+import Button from 'react-bootstrap/Button';
+import Form from 'react-bootstrap/Form';
 import { FaFacebook, FaInstagram, FaTwitter, FaTiktok } from "react-icons/fa";
-import ProductCard from "./ProductCard"; // Εισαγωγή του νέου component
-import backgroundImage from "C:/Users/User/OneDrive/Υπολογιστής/Subjects/7o ΕΞΑΜΗΝΟ/Ειδικά Θέματα Τεχνολογίας Λογισμικού/AthleticShop-1/frontend/src/pics/minimalist-gray-f8tfvmsugbfylndq.jpg";
+import { useCart } from './CartContext';
+import backgroundImage from 'C:/Users/User/OneDrive/Υπολογιστής/Subjects/7o ΕΞΑΜΗΝΟ/Ειδικά Θέματα Τεχνολογίας Λογισμικού/AthleticShop-1/frontend/src/pics/minimalist-gray-f8tfvmsugbfylndq.jpg';
+
+// Εισαγωγή για Row, Col, Card από το react-bootstrap
+import { Row, Col, Card } from 'react-bootstrap';
 
 function ClothingMen() {
   const navigate = useNavigate();
   const [products, setProducts] = useState([]);
+  const { addToCart, cart } = useCart();
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
 
-  // Έλεγχος αυθεντικοποίησης
+  useEffect(() => {
+    const fetchProducts = async () => {
+      try {
+        const response = await axios.get("http://localhost:8081/products");
+        setProducts(response.data);
+        console.log("📦 Προϊόντα:", response.data);
+      } catch (error) {
+        console.error("❌ Σφάλμα κατά τη φόρτωση των προϊόντων:", error);
+      }
+    };
+    fetchProducts();
+  }, []);
+
+  // Handle authentication status
   const handleAuth = () => {
     const token = localStorage.getItem("token");
+
     if (!token) {
-      navigate("/login");
+      setIsAuthenticated(false);
       return;
     }
 
-    axios
-      .get("http://localhost:8081/checkauth", {
-        headers: { "access-token": token },
-      })
-      .then((res) => {
-        if (!res.data.auth) {
-          localStorage.removeItem("token");
-          navigate("/login");
-        }
-      })
-      .catch((err) => {
+    axios.get("http://localhost:8081/checkauth", {
+      headers: { "access-token": token }
+    })
+    .then(res => {
+      if (!res.data.auth) {
         localStorage.removeItem("token");
-        navigate("/login");
-      });
+        setIsAuthenticated(false);
+      } else {
+        setIsAuthenticated(true);
+      }
+    })
+    .catch(err => {
+      console.error("Authentication error:", err);
+      localStorage.removeItem("token");
+      setIsAuthenticated(false);
+    });
   };
 
-  // Ανάκτηση προϊόντων
   useEffect(() => {
-    axios
-      .get("http://localhost:8081/api/products?category=men_clothing")
-      .then((res) => setProducts(res.data))
-      .catch((err) => console.error(err));
+    handleAuth();
   }, []);
 
-  // Tooltips
-  const renderTooltip = (props) => (
-    <Tooltip id="button-tooltip" {...props}>
-      <Link to="/login">Sign In / Sign Up</Link>
-    </Tooltip>
-  );
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    setIsAuthenticated(false);
+    navigate("/"); // Ανακατεύθυνση στο Home ή Login
+  };
 
-  const renderTooltip2 = (props) => (
-    <Tooltip id="button-tooltip" {...props}>
-      Shopping Cart
-    </Tooltip>
-  );
+  const handleAddToCart = (product) => {
+    console.log("🟢 Προσθήκη στο καλάθι:", product);
+    addToCart(product);
+  };
 
   return (
     <div
@@ -127,9 +136,10 @@ function ClothingMen() {
             </NavDropdown>
           </Nav>
 
+          {/* Όνομα του site στο κέντρο */}
           <Navbar.Brand
             as={Link}
-            to="/"
+            to="/Home"
             className="mx-auto"
             style={{
               fontSize: "1.5rem",
@@ -142,34 +152,39 @@ function ClothingMen() {
             ATHLETIC SHOP
           </Navbar.Brand>
 
+          {/* Δεξιά κουμπιά */}
           <div className="d-flex">
-            <OverlayTrigger
-              placement="bottom"
-              delay={{ show: 250, hide: 400 }}
-              overlay={renderTooltip}
-            >
+            {/* Αν ο χρήστης δεν είναι συνδεδεμένος, εμφανίζεται το κουμπί Login / Sign Up */}
+            {!isAuthenticated ? (
+              <Link to="/Login">
+                <Button
+                  variant="success"
+                  style={{ marginRight: "10px", backgroundColor: "#2F4F4F" }}
+                >
+                  Login / Sign Up
+                </Button>
+              </Link>
+            ) : (
+              // Αν ο χρήστης είναι συνδεδεμένος, εμφανίζεται το κουμπί Logout
               <Button
-                variant="success"
+                variant="danger"
                 style={{ marginRight: "10px", backgroundColor: "#2F4F4F" }}
-                href="/"
+                onClick={handleLogout}
               >
-                🗝️
+                Logout
               </Button>
-            </OverlayTrigger>
+            )}
 
-            <OverlayTrigger
-              placement="bottom"
-              delay={{ show: 250, hide: 400 }}
-              overlay={renderTooltip2}
-            >
+            {/* Αν ο χρήστης είναι συνδεδεμένος, εμφανίζεται το κουμπί καλαθιού */}
+            {isAuthenticated && (
               <Button
                 variant="success"
                 style={{ marginRight: "10px", backgroundColor: "#2F4F4F" }}
-                href="/cart"
+                onClick={() => navigate("/cart")} // Ανακατεύθυνση στο καλάθι
               >
                 🛒
               </Button>
-            </OverlayTrigger>
+            )}
 
             <Form className="d-flex">
               <Form.Control
@@ -186,10 +201,26 @@ function ClothingMen() {
 
       {/* Προϊόντα */}
       <Container className="mt-4">
+        <h2 className="text-center mb-4">Ανδρικά Αξεσουάρ</h2>
         <Row className="justify-content-center g-4">
           {products.map((product) => (
             <Col md={4} key={product.id}>
-              <ProductCard product={product} />
+              <Card style={{ width: "100%", height: "auto" }} className="shadow">
+                <Card.Img
+                  variant="top"
+                  src={`/images/${product.image}`}
+                  alt={product.name}
+                  style={{ maxHeight: "300px", objectFit: "cover" }}
+                />
+                <Card.Body>
+                  <Card.Title>{product.name}</Card.Title>
+                  <Card.Text>{product.description}</Card.Text>
+                  <Card.Text className="text-success font-weight-bold">{product.price}€</Card.Text>
+                  <Button variant="primary" onClick={() => handleAddToCart(product)}>
+                    Προσθήκη στο Καλάθι
+                  </Button>
+                </Card.Body>
+              </Card>
             </Col>
           ))}
         </Row>
@@ -205,32 +236,16 @@ function ClothingMen() {
           gap: "15px",
         }}
       >
-        <a
-          href="https://www.facebook.com"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">
           <FaFacebook size={30} color="#4267B2" />
         </a>
-        <a
-          href="https://www.instagram.com"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">
           <FaInstagram size={30} color="#C13584" />
         </a>
-        <a
-          href="https://www.twitter.com"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <a href="https://www.twitter.com" target="_blank" rel="noopener noreferrer">
           <FaTwitter size={30} color="#1DA1F2" />
         </a>
-        <a
-          href="https://www.tiktok.com"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer">
           <FaTiktok size={30} color="black" />
         </a>
       </div>
