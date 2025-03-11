@@ -211,7 +211,7 @@ function ShoesWomen() {
               <Card style={{ width: "100%", height: "auto" }} className="shadow">
                 <Card.Img
                   variant="top"
-                  src={`/images/${product.image}`}
+                  src={`http://localhost/${product.image}`}
                   alt={product.name}
                   style={{ maxHeight: "300px", objectFit: "cover" }}
                 />

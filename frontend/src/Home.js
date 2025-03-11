@@ -13,6 +13,8 @@ import ExampleCarouselImage2 from './pics/ginekeia_papoutsia_1.png';
 import ExampleCarouselImage3 from './pics/Screenshot_2025-02-24_194709.jpg';
 import backgroundImage from './pics/minimalist-gray-f8tfvmsugbfylndq.jpg';
 import { FaFacebook, FaInstagram, FaTwitter, FaTiktok } from "react-icons/fa";
+import Row from 'react-bootstrap/Row';
+import Col from 'react-bootstrap/Col'; 
 
 function Home() {
   const navigate = useNavigate();
@@ -180,40 +182,97 @@ function Home() {
         </Container>
       </Navbar>
 
-      <Container
-        className="mt-5"
-        style={{ height: "700px", overflow: "hidden" }}
-      >
-        <Carousel style={{ height: "700px" }}>
-          <Carousel.Item>
-            <img
-              className="d-block w-100 "
-              src={ExampleCarouselImage1}
-              alt="First slide"
-              style={{ height: "100%", objectFit: "contain" }}
-            />
-            <Carousel.Caption></Carousel.Caption>
-          </Carousel.Item>
-          <Carousel.Item>
-            <img
-              className="d-block w-100"
-              src={ExampleCarouselImage2}
-              alt="Second slide"
-              style={{ height: "100%", objectFit: "contain" }}
-            />
-            <Carousel.Caption></Carousel.Caption>
-          </Carousel.Item>
-          <Carousel.Item>
-            <img
-              className="d-block w-100"
-              src={ExampleCarouselImage3}
-              alt="Third slide"
-              style={{ objectFit: "contain" }}
-            />
-            <Carousel.Caption></Carousel.Caption>
-          </Carousel.Item>
-        </Carousel>
-      </Container>
+      <Container 
+  className="mt-5 d-flex justify-content-center align-items-center"
+  style={{ minHeight: "80vh" }} // Ελάχιστο ύψος για κεντράρισμα
+>
+  <Row className="w-100 justify-content-center">
+    <Col md={4} className="d-flex justify-content-center">
+      <Carousel style={{ width: "100%", height: "500px" }}>
+      <Carousel.Item>
+          <img 
+            className="d-block w-100" 
+            src={ExampleCarouselImage2} 
+            alt="Slide 2" 
+            style={{ height: "500px", objectFit: "contain" }}
+          />
+        </Carousel.Item>
+        <Carousel.Item>
+          <img 
+            className="d-block w-100" 
+            src={ExampleCarouselImage3} 
+            alt="Slide 2" 
+            style={{ height: "500px", objectFit: "contain" }}
+          />
+        </Carousel.Item>
+        <Carousel.Item>
+          <img 
+            className="d-block w-100" 
+            src={ExampleCarouselImage1} 
+            alt="Slide 2" 
+            style={{ height: "500px", objectFit: "contain" }}
+          />
+        </Carousel.Item>
+      </Carousel>
+    </Col>
+    <Col md={4} className="d-flex justify-content-center">
+      <Carousel style={{ width: "100%", height: "500px" }}>
+        <Carousel.Item>
+          <img 
+            className="d-block w-100" 
+            src={ExampleCarouselImage2} 
+            alt="Slide 2" 
+            style={{ height: "500px", objectFit: "contain" }}
+          />
+        </Carousel.Item>
+        <Carousel.Item>
+          <img 
+            className="d-block w-100" 
+            src={ExampleCarouselImage3} 
+            alt="Slide 2" 
+            style={{ height: "500px", objectFit: "contain" }}
+          />
+        </Carousel.Item>
+        <Carousel.Item>
+          <img 
+            className="d-block w-100" 
+            src={ExampleCarouselImage1} 
+            alt="Slide 2" 
+            style={{ height: "500px", objectFit: "contain" }}
+          />
+        </Carousel.Item>
+      </Carousel>
+    </Col>
+    <Col md={4} className="d-flex justify-content-center">
+      <Carousel style={{ width: "100%", height: "500px" }}>
+      <Carousel.Item>
+          <img 
+            className="d-block w-100" 
+            src={ExampleCarouselImage2} 
+            alt="Slide 2" 
+            style={{ height: "500px", objectFit: "contain" }}
+          />
+        </Carousel.Item>
+        <Carousel.Item>
+          <img 
+            className="d-block w-100" 
+            src={ExampleCarouselImage3} 
+            alt="Slide 2" 
+            style={{ height: "500px", objectFit: "contain" }}
+          />
+        </Carousel.Item>
+        <Carousel.Item>
+          <img 
+            className="d-block w-100" 
+            src={ExampleCarouselImage1} 
+            alt="Slide 2" 
+            style={{ height: "500px", objectFit: "contain" }}
+          />
+        </Carousel.Item>
+      </Carousel>
+    </Col>
+  </Row>
+</Container>
 
       <div
         style={{
