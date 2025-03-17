@@ -8,9 +8,15 @@ import NavDropdown from 'react-bootstrap/NavDropdown';
 import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
 import Carousel from 'react-bootstrap/Carousel';
-import ExampleCarouselImage1 from './pics/andriko_fouter_2.png';
-import ExampleCarouselImage2 from './pics/ginekeia_papoutsia_1.png';
-import ExampleCarouselImage3 from './pics/Screenshot_2025-02-24_194709.jpg';
+import ExampleCarouselImage1 from './pics/andriko_fouter.png';
+import ExampleCarouselImage2 from './pics/andrika_gualia_1.jpg';
+import ExampleCarouselImage3 from './pics/andrika_pap_2.jpg';
+import ExampleCarouselImage4 from './pics/gynaikeia_zaketa.jpg';
+import ExampleCarouselImage5 from './pics/gynaikeia_pap_2.jpg';
+import ExampleCarouselImage6 from './pics/gynaikeia_gualia.jpg';
+import ExampleCarouselImage7 from './pics/paidiki_zaketa.jpg';
+import ExampleCarouselImage8 from './pics/paidika_football.jpg';
+import ExampleCarouselImage9 from './pics/paidika_gualia.jpg';
 import backgroundImage from './pics/minimalist-gray-f8tfvmsugbfylndq.jpg';
 import { FaFacebook, FaInstagram, FaTwitter, FaTiktok } from "react-icons/fa";
 import Row from 'react-bootstrap/Row';
@@ -66,17 +72,14 @@ function Home() {
         backgroundSize: "cover",
         backgroundPosition: "center",
         minHeight: "100vh",
-        color: "white", 
+        color: "white",
       }}
     >
       <Navbar variant="dark" bg="dark" expand="lg">
         <Container fluid>
+          {/* Αριστερά Κατηγορίες */}
           <Nav className="me-auto">
-            <NavDropdown
-              id="nav-dropdown-dark-example"
-              title="Mens"
-              menuVariant="dark"
-            >
+            <NavDropdown title="Mens" menuVariant="dark">
               <NavDropdown.Item as={Link} to="/ClothingMen">
                 Clothing
               </NavDropdown.Item>
@@ -87,11 +90,7 @@ function Home() {
                 Accessories
               </NavDropdown.Item>
             </NavDropdown>
-            <NavDropdown
-              id="nav-dropdown-dark-example"
-              title="Womens"
-              menuVariant="dark"
-            >
+            <NavDropdown title="Womens" menuVariant="dark">
               <NavDropdown.Item as={Link} to="/ClothingWomen">
                 Clothing
               </NavDropdown.Item>
@@ -102,11 +101,7 @@ function Home() {
                 Accessories
               </NavDropdown.Item>
             </NavDropdown>
-            <NavDropdown
-              id="nav-dropdown-dark-example"
-              title="Kids"
-              menuVariant="dark"
-            >
+            <NavDropdown title="Kids" menuVariant="dark">
               <NavDropdown.Item as={Link} to="/ClothingKids">
                 Clothing
               </NavDropdown.Item>
@@ -119,16 +114,14 @@ function Home() {
             </NavDropdown>
           </Nav>
 
-          {/* Όνομα του site στο κέντρο */}
+          {/* Κεντραρισμένο όνομα του site */}
           <Navbar.Brand
             as={Link}
-            to="/Home"
-            className="mx-auto"
+            to="/"
+            className="position-absolute start-50 translate-middle-x"
             style={{
               fontSize: "1.5rem",
               fontWeight: "bold",
-              position: "relative",
-              right: "120px",
               color: "#059212",
             }}
           >
@@ -137,7 +130,6 @@ function Home() {
 
           {/* Δεξιά κουμπιά */}
           <div className="d-flex">
-            {/* Αν ο χρήστης δεν είναι συνδεδεμένος, εμφανίζεται το κουμπί Login / Sign Up */}
             {!isAuthenticated ? (
               <Link to="/Login">
                 <Button
@@ -148,7 +140,6 @@ function Home() {
                 </Button>
               </Link>
             ) : (
-              // Αν ο χρήστης είναι συνδεδεμένος, εμφανίζεται το κουμπί Logout
               <Button
                 variant="danger"
                 style={{ marginRight: "10px", backgroundColor: "#2F4F4F" }}
@@ -158,121 +149,115 @@ function Home() {
               </Button>
             )}
 
-            {/* Αν ο χρήστης είναι συνδεδεμένος, εμφανίζεται το κουμπί καλαθιού */}
             {isAuthenticated && (
               <Button
                 variant="success"
                 style={{ marginRight: "10px", backgroundColor: "#2F4F4F" }}
-                onClick={() => navigate("/cart")} // Ανακατεύθυνση στο καλάθι
+                onClick={() => navigate("/cart")}
               >
                 🛒
               </Button>
             )}
-
-            <Form className="d-flex">
-              <Form.Control
-                type="search"
-                placeholder="Search"
-                className="me-2"
-                aria-label="Search"
-              />
-              <Button variant="outline-success">Search</Button>
-            </Form>
           </div>
         </Container>
       </Navbar>
 
-      <Container 
-  className="mt-5 d-flex justify-content-center align-items-center"
-  style={{ minHeight: "80vh" }} // Ελάχιστο ύψος για κεντράρισμα
->
-  <Row className="w-100 justify-content-center">
-    <Col md={4} className="d-flex justify-content-center">
-      <Carousel style={{ width: "100%", height: "500px" }}>
-      <Carousel.Item>
-          <img 
-            className="d-block w-100" 
-            src={ExampleCarouselImage2} 
-            alt="Slide 2" 
-            style={{ height: "500px", objectFit: "contain" }}
-          />
-        </Carousel.Item>
-        <Carousel.Item>
-          <img 
-            className="d-block w-100" 
-            src={ExampleCarouselImage3} 
-            alt="Slide 2" 
-            style={{ height: "500px", objectFit: "contain" }}
-          />
-        </Carousel.Item>
-        <Carousel.Item>
-          <img 
-            className="d-block w-100" 
-            src={ExampleCarouselImage1} 
-            alt="Slide 2" 
-            style={{ height: "500px", objectFit: "contain" }}
-          />
-        </Carousel.Item>
-      </Carousel>
-    </Col>
-    <Col md={4} className="d-flex justify-content-center">
-      <Carousel style={{ width: "100%", height: "500px" }}>
-        <Carousel.Item>
-          <img 
-            className="d-block w-100" 
-            src={ExampleCarouselImage2} 
-            alt="Slide 2" 
-            style={{ height: "500px", objectFit: "contain" }}
-          />
-        </Carousel.Item>
-        <Carousel.Item>
-          <img 
-            className="d-block w-100" 
-            src={ExampleCarouselImage3} 
-            alt="Slide 2" 
-            style={{ height: "500px", objectFit: "contain" }}
-          />
-        </Carousel.Item>
-        <Carousel.Item>
-          <img 
-            className="d-block w-100" 
-            src={ExampleCarouselImage1} 
-            alt="Slide 2" 
-            style={{ height: "500px", objectFit: "contain" }}
-          />
-        </Carousel.Item>
-      </Carousel>
-    </Col>
-    <Col md={4} className="d-flex justify-content-center">
-      <Carousel style={{ width: "100%", height: "500px" }}>
-      <Carousel.Item>
-          <img 
-            className="d-block w-100" 
-            src={ExampleCarouselImage2} 
-            alt="Slide 2" 
-            style={{ height: "500px", objectFit: "contain" }}
-          />
-        </Carousel.Item>
-        <Carousel.Item>
-          <img 
-            className="d-block w-100" 
-            src={ExampleCarouselImage3} 
-            alt="Slide 2" 
-            style={{ height: "500px", objectFit: "contain" }}
-          />
-        </Carousel.Item>
-        <Carousel.Item>
-          <img 
-            className="d-block w-100" 
-            src={ExampleCarouselImage1} 
-            alt="Slide 2" 
-            style={{ height: "500px", objectFit: "contain" }}
-          />
-        </Carousel.Item>
-      </Carousel>
-    </Col>
-  </Row>
-</Container>
+      <Container
+        className="mt-5 d-flex justify-content-center align-items-center"
+        style={{ minHeight: "80vh" }} // Ελάχιστο ύψος για κεντράρισμα
+      >
+        <Row className="w-100 justify-content-center">
+          <Col md={4} className="d-flex flex-column align-items-center">
+            <h3>Ανδρικά</h3>
+            <Carousel style={{ width: "100%", height: "500px" }}>
+              <Carousel.Item>
+                <img
+                  className="d-block w-100"
+                  src={ExampleCarouselImage1}
+                  alt="Slide 1"
+                  style={{ height: "500px", objectFit: "contain" }}
+                />
+              </Carousel.Item>
+              <Carousel.Item>
+                <img
+                  className="d-block w-100"
+                  src={ExampleCarouselImage2}
+                  alt="Slide 2"
+                  style={{ height: "500px", objectFit: "contain" }}
+                />
+              </Carousel.Item>
+              <Carousel.Item>
+                <img
+                  className="d-block w-100"
+                  src={ExampleCarouselImage3}
+                  alt="Slide 3"
+                  style={{ height: "500px", objectFit: "contain" }}
+                />
+              </Carousel.Item>
+            </Carousel>
+          </Col>
+
+          <Col md={4} className="d-flex flex-column align-items-center">
+            <h3>Γυναικεία</h3>
+            <Carousel style={{ width: "100%", height: "500px" }}>
+              <Carousel.Item>
+                <img
+                  className="d-block w-100"
+                  src={ExampleCarouselImage4}
+                  alt="Slide 1"
+                  style={{ height: "500px", objectFit: "contain" }}
+                />
+              </Carousel.Item>
+              <Carousel.Item>
+                <img
+                  className="d-block w-100"
+                  src={ExampleCarouselImage5}
+                  alt="Slide 2"
+                  style={{ height: "500px", objectFit: "contain" }}
+                />
+              </Carousel.Item>
+              <Carousel.Item>
+                <img
+                  className="d-block w-100"
+                  src={ExampleCarouselImage6}
+                  alt="Slide 3"
+                  style={{ height: "500px", objectFit: "contain" }}
+                />
+              </Carousel.Item>
+            </Carousel>
+          </Col>
+
+          <Col md={4} className="d-flex flex-column align-items-center">
+            <h3>Παιδικά</h3>
+            <Carousel style={{ width: "100%", height: "500px" }}>
+              <Carousel.Item>
+                <img
+                  className="d-block w-100"
+                  src={ExampleCarouselImage7}
+                  alt="Slide 1"
+                  style={{ height: "500px", objectFit: "contain" }}
+                />
+              </Carousel.Item>
+              <Carousel.Item>
+                <img
+                  className="d-block w-100"
+                  src={ExampleCarouselImage8}
+                  alt="Slide 2"
+                  style={{ height: "500px", objectFit: "contain" }}
+                />
+              </Carousel.Item>
+              <Carousel.Item>
+                <img
+                  className="d-block w-100"
+                  src={ExampleCarouselImage9}
+                  alt="Slide 3"
+                  style={{ height: "500px", objectFit: "contain" }}
+                />
+              </Carousel.Item>
+            </Carousel>
+          </Col>
+        </Row>
+      </Container>
 
       <div
         style={{

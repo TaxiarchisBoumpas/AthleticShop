@@ -91,12 +91,9 @@ function ClothingWomen() {
       {/* Navbar */}
       <Navbar variant="dark" bg="dark" expand="lg">
         <Container fluid>
+          {/* Αριστερά Κατηγορίες */}
           <Nav className="me-auto">
-            <NavDropdown
-              id="nav-dropdown-dark-example"
-              title="Mens"
-              menuVariant="dark"
-            >
+            <NavDropdown title="Mens" menuVariant="dark">
               <NavDropdown.Item as={Link} to="/ClothingMen">
                 Clothing
               </NavDropdown.Item>
@@ -107,11 +104,7 @@ function ClothingWomen() {
                 Accessories
               </NavDropdown.Item>
             </NavDropdown>
-            <NavDropdown
-              id="nav-dropdown-dark-example"
-              title="Womens"
-              menuVariant="dark"
-            >
+            <NavDropdown title="Womens" menuVariant="dark">
               <NavDropdown.Item as={Link} to="/ClothingWomen">
                 Clothing
               </NavDropdown.Item>
@@ -122,11 +115,7 @@ function ClothingWomen() {
                 Accessories
               </NavDropdown.Item>
             </NavDropdown>
-            <NavDropdown
-              id="nav-dropdown-dark-example"
-              title="Kids"
-              menuVariant="dark"
-            >
+            <NavDropdown title="Kids" menuVariant="dark">
               <NavDropdown.Item as={Link} to="/ClothingKids">
                 Clothing
               </NavDropdown.Item>
@@ -139,16 +128,14 @@ function ClothingWomen() {
             </NavDropdown>
           </Nav>
 
-          {/* Όνομα του site στο κέντρο */}
+          {/* Κεντραρισμένο όνομα του site */}
           <Navbar.Brand
             as={Link}
-            to="/Home"
-            className="mx-auto"
+            to="/"
+            className="position-absolute start-50 translate-middle-x"
             style={{
               fontSize: "1.5rem",
               fontWeight: "bold",
-              position: "relative",
-              right: "120px",
               color: "#059212",
             }}
           >
@@ -157,7 +144,6 @@ function ClothingWomen() {
 
           {/* Δεξιά κουμπιά */}
           <div className="d-flex">
-            {/* Αν ο χρήστης δεν είναι συνδεδεμένος, εμφανίζεται το κουμπί Login / Sign Up */}
             {!isAuthenticated ? (
               <Link to="/Login">
                 <Button
@@ -168,7 +154,6 @@ function ClothingWomen() {
                 </Button>
               </Link>
             ) : (
-              // Αν ο χρήστης είναι συνδεδεμένος, εμφανίζεται το κουμπί Logout
               <Button
                 variant="danger"
                 style={{ marginRight: "10px", backgroundColor: "#2F4F4F" }}
@@ -178,33 +163,22 @@ function ClothingWomen() {
               </Button>
             )}
 
-            {/* Αν ο χρήστης είναι συνδεδεμένος, εμφανίζεται το κουμπί καλαθιού */}
             {isAuthenticated && (
               <Button
                 variant="success"
                 style={{ marginRight: "10px", backgroundColor: "#2F4F4F" }}
-                onClick={() => navigate("/cart")} // Ανακατεύθυνση στο καλάθι
+                onClick={() => navigate("/cart")}
               >
                 🛒
               </Button>
             )}
-
-            <Form className="d-flex">
-              <Form.Control
-                type="search"
-                placeholder="Search"
-                className="me-2"
-                aria-label="Search"
-              />
-              <Button variant="outline-success">Search</Button>
-            </Form>
           </div>
         </Container>
       </Navbar>
 
       {/* Προϊόντα */}
       <Container className="mt-4">
-        <h2 className="text-center mb-4">Ανδρικά Αξεσουάρ</h2>
+        <h2 className="text-center mb-4">Γυναικεία Ρούχα</h2>
         <Row className="justify-content-center g-4">
           {products.map((product) => (
             <Col md={4} key={product.id}>

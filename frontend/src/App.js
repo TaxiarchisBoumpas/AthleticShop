@@ -14,11 +14,12 @@ import ClothingKids from './ClothingKids';
 import ShoesKids from './ShoesKids';
 import AccessoriesKids from './AccessoriesKids';
 import CartPage from './CartPage';
+import CheckoutPage from './CheckoutPage';
 
 function MainRoutes({ isAuthenticated }) {
   return (
     <Routes>
-      <Route path="/" element={isAuthenticated ? <Home /> : <Navigate to="/Login" />} />
+      <Route path="/" element={<Home />} />
       <Route path="/SignUp" element={<SignUp />} />
       <Route path="/Login" element={isAuthenticated ? <Navigate to="/" /> : <Login />} />
 
@@ -33,6 +34,8 @@ function MainRoutes({ isAuthenticated }) {
       <Route path="/ShoesKids" element={<ShoesKids />} />
       <Route path="/AccessoriesKids" element={<AccessoriesKids />} />
       <Route path="/cart" element={<CartPage />} />
+      <Route path="/checkout" element={<CheckoutPage />} />
+
     </Routes>
   );
 }
